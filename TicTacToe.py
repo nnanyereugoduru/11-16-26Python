@@ -10,22 +10,34 @@ def win(num):
 
 def AI():
     ai_move, human_move = game[1::2], game[0::2]
-    open_square = [ n for n in range(1,10) if n not in game]
+    open_square = [n for n in range(1,10) if n not in game]
     for i in open_square:
        if win(ai_move + [i]):
-          if win(ai_move):
+          if win(ai_move) and open_square == []:
+             print(i)
              print("AI wins")
+             return False
+          if win(ai_move):
+             print(i)
+             print("AI wins")
+             return False
           return i
     for i in open_square:
        if win(human_move + [i]):
+          if open_square == [] and win(human_move):
+             print(i)
+             print("You win")
+             return False
+          if win(human_move):
+            print(i)
+            print("you wins")
+            return False
           return i
-    for i in open_square:
-       return 5
     if open_square == []:
-       print("Tie")
-       return False
+           print("Tie")
+           return False
     
-    return random.choice(open_square)
+    return 5 if 5 in open_square else random.choice(open_square)
 
 Gaming = True
 while Gaming:
