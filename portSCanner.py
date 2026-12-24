@@ -10,7 +10,7 @@ def check(host, port):
 
 def scan(host, ports):
     open_ports = []
-    with ThreadPoolExecutor(max_workers=100) as pool:      # 100 checks at a time
+    with ThreadPoolExecutor(max_workers=500) as pool:      # 100 checks at a time
         for port, is_open in pool.map(lambda p: check(host, p), ports):
             if is_open:
                 print(f"Port {port} is OPEN")              # shows results as they're found
@@ -18,4 +18,4 @@ def scan(host, ports):
     return open_ports
 
 print("Scanning...")
-print("Open ports:", scan("127.0.0.1", range(1, 1025)))
+print("Open ports:", scan("127.0.0.1", range(1, 53309)))

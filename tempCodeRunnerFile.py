@@ -1,2 +1,1 @@
-
-num1 = abs(num)
+player = Player()
